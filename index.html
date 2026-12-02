@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Musaddiq – Software developer (Rust, Python)</title>
+<meta name="description" content="Third-year computer science student who builds and ships desktop software in Rust and Python. Open to software engineering internships.">
+<meta property="og:title" content="Muhammad Musaddiq – Software developer">
+<meta property="og:description" content="Desktop software in Rust and Python. Open to software engineering internships.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2355612F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23EEEAE0'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 1. Tokens */
+:root{
+  --paper:#EEEAE0; --ink:#1A1A18; --stone:#6F6A5F; --rule:#CBC5B6; --olive:#55612F;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14150F; --ink:#ECE8DC; --stone:#9A9585; --rule:#35352B; --olive:#A9B97A; color-scheme:dark}
+}
+/* 2. Base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--olive);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--olive);color:var(--paper);padding:.5rem .9rem;z-index:5}
+.skip:focus{top:1rem}
+.page{width:min(100% - 3rem,74rem);margin-inline:auto}
+/* 3. Masthead */
+header{padding:2.2rem 0 3.5rem}
+.top{display:flex;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap;font-size:.85rem;color:var(--stone)}
+h1{font:400 clamp(4.2rem,17vw,13rem)/.82 var(--serif);letter-spacing:-.035em;margin:3.5rem 0 0;overflow-wrap:anywhere}
+h1 small{display:block;font:italic 400 clamp(1.5rem,4vw,2.8rem)/1 var(--serif);letter-spacing:0;color:var(--olive);margin-bottom:1rem}
+/* 4. Sections */
+.sec{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1rem 3rem;padding:2.6rem 0 3rem;border-top:1px solid var(--rule)}
+.lab{margin:0;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);font-weight:500}
+.lab b{color:var(--olive);font-weight:600;margin-right:.7rem}
+.lede{font:400 clamp(1.4rem,2.7vw,2rem)/1.3 var(--serif);max-width:38rem;margin:0}
+/* 5. Entries (projects, experience) */
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem 2.5rem;margin-bottom:3.2rem}
+.entry:last-child{margin-bottom:0}
+h3{font:400 clamp(2.2rem,5vw,3.2rem)/1 var(--serif);letter-spacing:-.01em;margin:0 0 .5rem}
+.entry p{margin:0 0 .9rem;max-width:36rem}
+.entry .sub{color:var(--stone)}
+.pull{font:italic 400 clamp(1.5rem,3vw,2.1rem)/1.25 var(--serif);color:var(--olive);margin:1.2rem 0!important;max-width:30rem}
+ul{padding-left:1.1rem;margin:0 0 1rem;max-width:36rem}
+li{margin-bottom:.4rem}
+li::marker{color:var(--olive)}
+.meta{margin:.4rem 0 0;font-size:.88rem;color:var(--stone)}
+.meta dt{margin-top:.8rem}
+.meta dt:first-child{margin-top:0}
+.meta dd{margin:0;color:var(--ink);font-weight:500}
+/* 6. Rows (skills, education, certifications) */
+.rows{margin:0}
+.rows div{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1rem;padding:.8rem 0;border-top:1px solid var(--rule)}
+.rows div:first-child{border-top:0;padding-top:0}
+.rows dt{color:var(--stone);font-size:.92rem}
+.rows dd{margin:0}
+.rows .big{font:400 1.7rem/1.2 var(--serif);display:block}
+.rows .note{color:var(--stone);font-size:.95rem;display:block}
+/* 7. Footer and small screens */
+footer{border-top:1px solid var(--rule);padding:1.5rem 0 3rem;font-size:.85rem;color:var(--stone)}
+@media (max-width:760px){
+  .sec,.entry,.rows div{grid-template-columns:1fr}
+  .sec{gap:.6rem}
+  .rows div{gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.skip{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+  <header>
+    <div class="top"><span id="loc">Karachi, Pakistan</span><span id="status">Open to software engineering internships</span></div>
+    <h1><small id="first">Muhammad</small><span id="last">Musaddiq</span></h1>
+  </header>
+  <main id="content">
+    <noscript><p class="lede">This page needs JavaScript to show its content. You can reach me at <a href="mailto:msdqmovan@gmail.com">msdqmovan@gmail.com</a>.</p></noscript>
+  </main>
+  <footer>© <span id="year">2026</span> Muhammad Musaddiq</footer>
+</div>
+
+<script src="content.js"></script>
+<script>
+/* Renderer: turns content.js into the page. Normally you never need to edit this. */
+(function () {
+  const R = window.RESUME;
+  if (!R) return;
+
+  // Small helper that builds elements safely (text is never treated as HTML).
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      k === "class" ? (el.className = v) : el.setAttribute(k, v);
+    }
+    kids.flat().forEach(c => { if (c != null && c !== false && c !== "") el.append(c.nodeType ? c : document.createTextNode(c)); });
+    return el;
+  };
+  const set = (id, text) => { const el = document.getElementById(id); if (el && text) el.textContent = text; };
+  const has = a => Array.isArray(a) && a.length > 0;
+  const list = a => has(a) ? h("ul", {}, a.map(t => h("li", {}, t))) : null;
+  const meta = a => has(a) ? h("dl", { class: "meta" }, a.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])) : null;
+  const ext = l => h("a", { href: l.url, rel: "noopener" }, l.label);
+
+  let n = 0;
+  const section = (label, ...kids) => {
+    n += 1;
+    const id = "sec" + n;
+    return h("section", { class: "sec", "aria-labelledby": id },
+      h("h2", { class: "lab", id }, h("b", {}, String(n).padStart(2, "0")), label),
+      h("div", {}, ...kids));
+  };
+  const rows = (items, build) => h("dl", { class: "rows" }, items.map(i => { const [dt, dd] = build(i); return h("div", {}, h("dt", {}, dt), h("dd", {}, dd)); }));
+
+  set("first", R.first); set("last", R.last); set("loc", R.location); set("status", R.status);
+  set("year", String(new Date().getFullYear()));
+
+  const out = [];
+  if (R.profile) out.push(section("Profile", h("p", { class: "lede" }, R.profile)));
+
+  if (has(R.experience)) out.push(section("Experience", R.experience.map(j =>
+    h("article", { class: "entry" },
+      h("div", {}, h("h3", {}, j.role), j.org && h("p", { class: "sub" }, j.org), list(j.points)),
+      meta([["When", j.dates], ["Where", j.location]].filter(x => x[1]))))));
+
+  if (has(R.projects)) out.push(section("Projects", R.projects.map(p =>
+    h("article", { class: "entry" },
+      h("div", {}, h("h3", {}, p.name), p.tagline && h("p", { class: "sub" }, p.tagline),
+        p.summary && h("p", {}, p.summary), p.highlight && h("p", { class: "pull" }, p.highlight),
+        list(p.points), p.link && ext(p.link)),
+      meta(p.meta)))));
+
+  if (has(R.skills)) out.push(section("Skills", rows(R.skills, s => [s.label, s.items])));
+
+  if (has(R.education)) out.push(section("Education", rows(R.education, e =>
+    [e.dates, [h("span", { class: "big" }, e.title), e.place, e.note && h("span", { class: "note" }, e.note)]])));
+
+  if (has(R.certifications)) out.push(section("Certifications", rows(R.certifications, c =>
+    [c.dates, [h("span", { class: "big" }, c.title), c.place]])));
+
+  const c = R.contact || {};
+  out.push(section("Contact", h("p", { class: "lede" },
+    c.email && h("a", { href: "mailto:" + c.email }, c.email), h("br"),
+    (c.links || []).flatMap((l, i) => [i ? " · " : "", ext(l)]),
+    c.cv && [" · ", h("a", { href: c.cv, download: "" }, "CV (PDF)")])));
+
+  document.getElementById("content").replaceChildren(...out);
+})();
+</script>
+</body>
+</html>
