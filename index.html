@@ -3,158 +3,526 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Musaddiq – Software developer (Rust, Python)</title>
-<meta name="description" content="Third-year computer science student who builds and ships desktop software in Rust and Python. Open to software engineering internships.">
-<meta property="og:title" content="Muhammad Musaddiq – Software developer">
-<meta property="og:description" content="Desktop software in Rust and Python. Open to software engineering internships.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2355612F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23EEEAE0'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Muhammad Musaddiq — desktop software in Rust and Python</title>
+<meta name="description" content="Third-year computer science student in Karachi building local-first desktop software: Wisply (Rust, Tauri 2) and Siphon (Python).">
+<meta name="theme-color" content="#ECEDE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15171C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F35C4'/%3E%3Ctext x='32' y='46' font-family='Verdana,DejaVu Sans,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ECEDE7'%3EM%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Musaddiq — desktop software in Rust and Python">
+<meta property="og:description" content="Local-first desktop software. Wisply, a Rust and Tauri 2 notification hub; Siphon, a Python table scraper. Open to internships.">
+<meta property="og:url" content="https://mdcue.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://mdcue.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Musaddiq — desktop software in Rust and Python">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muhammad Musaddiq — desktop software in Rust and Python">
+<meta name="twitter:description" content="Local-first desktop software. Wisply, a Rust and Tauri 2 notification hub; Siphon, a Python table scraper. Open to internships.">
+<meta name="twitter:image" content="https://mdcue.github.io/og.png">
+<meta name="twitter:image:alt" content="Muhammad Musaddiq — desktop software in Rust and Python">
+<meta name="author" content="Muhammad Musaddiq">
+<link rel="canonical" href="https://mdcue.github.io/">
+
+<link rel="preload" href="fonts/clash-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+
 <style>
-/* 1. Tokens */
+/* ── 1. Tokens ───────────────────────────────────────────── */
 :root{
-  --paper:#EEEAE0; --ink:#1A1A18; --stone:#6F6A5F; --rule:#CBC5B6; --olive:#55612F;
-  --serif:"Instrument Serif",Georgia,serif;
-  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --paper:#ECEDE7;
+  --ink:#16181C;
+  --cobalt:#1F35C4;
+  --slate:#5E6459;
+  --rule:#D3D6CC;
+  /* Type scale: four steps below display size. */
+  --t-micro:.75rem;      /* 12px  mono data and fine print */
+  --t-meta:.875rem;      /* 14px  labels, meta, secondary lines */
+  --t-body:1.0625rem;    /* 17px  prose */
+  --t-sub:1.1875rem;     /* 19px  row headings */
+  --display:"Clash Display","Helvetica Neue",Arial,sans-serif;
+  --sans:"General Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#14150F; --ink:#ECE8DC; --stone:#9A9585; --rule:#35352B; --olive:#A9B97A; color-scheme:dark}
+  :root{
+    --paper:#15171C;
+    --ink:#ECEDE7;
+    --cobalt:#93A2FF;
+    --slate:#A2A79B;
+    --rule:#2C2F36;
+    color-scheme:dark;
+  }
 }
-/* 2. Base */
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--olive);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
-.skip{position:absolute;left:1rem;top:-4rem;background:var(--olive);color:var(--paper);padding:.5rem .9rem;z-index:5}
-.skip:focus{top:1rem}
-.page{width:min(100% - 3rem,74rem);margin-inline:auto}
-/* 3. Masthead */
-header{padding:2.2rem 0 3.5rem}
-.top{display:flex;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap;font-size:.85rem;color:var(--stone)}
-h1{font:400 clamp(4.2rem,17vw,13rem)/.82 var(--serif);letter-spacing:-.035em;margin:3.5rem 0 0;overflow-wrap:anywhere}
-h1 small{display:block;font:italic 400 clamp(1.5rem,4vw,2.8rem)/1 var(--serif);letter-spacing:0;color:var(--olive);margin-bottom:1rem}
-/* 4. Sections */
-.sec{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1rem 3rem;padding:2.6rem 0 3rem;border-top:1px solid var(--rule)}
-.lab{margin:0;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);font-weight:500}
-.lab b{color:var(--olive);font-weight:600;margin-right:.7rem}
-.lede{font:400 clamp(1.4rem,2.7vw,2rem)/1.3 var(--serif);max-width:38rem;margin:0}
-/* 5. Entries (projects, experience) */
-.entry{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem 2.5rem;margin-bottom:3.2rem}
-.entry:last-child{margin-bottom:0}
-h3{font:400 clamp(2.2rem,5vw,3.2rem)/1 var(--serif);letter-spacing:-.01em;margin:0 0 .5rem}
-.entry p{margin:0 0 .9rem;max-width:36rem}
-.entry .sub{color:var(--stone)}
-.pull{font:italic 400 clamp(1.5rem,3vw,2.1rem)/1.25 var(--serif);color:var(--olive);margin:1.2rem 0!important;max-width:30rem}
-ul{padding-left:1.1rem;margin:0 0 1rem;max-width:36rem}
-li{margin-bottom:.4rem}
-li::marker{color:var(--olive)}
-.meta{margin:.4rem 0 0;font-size:.88rem;color:var(--stone)}
-.meta dt{margin-top:.8rem}
-.meta dt:first-child{margin-top:0}
-.meta dd{margin:0;color:var(--ink);font-weight:500}
-/* 6. Rows (skills, education, certifications) */
-.rows{margin:0}
-.rows div{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1rem;padding:.8rem 0;border-top:1px solid var(--rule)}
-.rows div:first-child{border-top:0;padding-top:0}
-.rows dt{color:var(--stone);font-size:.92rem}
-.rows dd{margin:0}
-.rows .big{font:400 1.7rem/1.2 var(--serif);display:block}
-.rows .note{color:var(--stone);font-size:.95rem;display:block}
-/* 7. Footer and small screens */
-footer{border-top:1px solid var(--rule);padding:1.5rem 0 3rem;font-size:.85rem;color:var(--stone)}
-@media (max-width:760px){
-  .sec,.entry,.rows div{grid-template-columns:1fr}
-  .sec{gap:.6rem}
-  .rows div{gap:.2rem}
+
+@font-face{
+  font-family:"Clash Display";font-weight:500;font-style:normal;font-display:swap;
+  src:url("fonts/clash-display-500.woff2") format("woff2");
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.skip{display:none}body{background:#fff;color:#000}}
+@font-face{
+  font-family:"Clash Display";font-weight:600;font-style:normal;font-display:swap;
+  src:url("fonts/clash-display-600.woff2") format("woff2");
+}
+@font-face{
+  font-family:"General Sans";font-weight:400;font-style:normal;font-display:swap;
+  src:url("fonts/general-sans-400.woff2") format("woff2");
+}
+@font-face{
+  font-family:"General Sans";font-weight:500;font-style:normal;font-display:swap;
+  src:url("fonts/general-sans-500.woff2") format("woff2");
+}
+
+/* ── 2. Base ─────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 1.0625rem/1.6 var(--sans);
+  font-feature-settings:"kern" 1,"liga" 1;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{list-style:none;padding:0}
+a{color:inherit}
+::selection{background:var(--cobalt);color:var(--paper)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+img{max-width:100%;height:auto}
+
+.wrap{width:min(100% - 2.75rem,72rem);margin-inline:auto}
+@media (min-width:64rem){.wrap{width:min(100% - 5rem,72rem)}}
+
+.skip{
+  position:absolute;left:1rem;top:0;transform:translateY(-120%);
+  background:var(--cobalt);color:var(--paper);
+  padding:.75rem 1rem;font-size:var(--t-meta);text-decoration:none;z-index:10;
+}
+.skip:focus{transform:none;outline:2px solid var(--ink);outline-offset:2px}
+
+/* ── 3. Links ────────────────────────────────────────────── */
+a.link{
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-decoration-color:var(--rule);
+  text-underline-offset:.22em;
+  transition:text-decoration-color .15s, color .15s;
+}
+a.link:hover,a.link:focus-visible{color:var(--cobalt);text-decoration-color:var(--cobalt)}
+
+/* ── 4. Masthead ─────────────────────────────────────────── */
+.masthead{padding:2.25rem 0 0}
+.utility{
+  display:flex;justify-content:space-between;align-items:baseline;gap:.75rem 2rem;
+  flex-wrap:wrap;
+  font-size:var(--t-meta);color:var(--slate);
+}
+.utility nav{display:flex;gap:1.5rem}
+
+h1{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(3rem,13.6vw,9.5rem);
+  line-height:.84;
+  letter-spacing:-.045em;
+  margin:3.25rem 0 0;
+}
+h1 span{display:block}
+
+.intro{
+  position:relative;
+  display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;
+  margin-top:3.5rem;padding-top:1.75rem;
+}
+.intro::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--rule);
+  transform-origin:left;
+  animation:draw .85s cubic-bezier(.22,.75,.15,1) both;
+}
+@keyframes draw{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.intro::before{animation:none}}
+
+.lead{
+  grid-column:1/span 6;
+  font-size:clamp(1.15rem,1.75vw,1.4375rem);
+  line-height:1.42;
+  max-width:32ch;
+  text-wrap:pretty;
+}
+.side{
+  grid-column:9/span 4;
+  display:grid;gap:.5rem;
+  align-content:start;
+  font-size:var(--t-meta);color:var(--slate);
+}
+.status{display:flex;gap:.5rem;align-items:baseline;color:var(--ink)}
+.status::before{
+  content:"";flex:none;width:5px;height:5px;background:var(--cobalt);
+  transform:translateY(-.1em);
+}
+.side a{color:var(--ink)}
+
+/* ── 5. Sections ─────────────────────────────────────────── */
+.block{
+  display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;
+  border-top:1px solid var(--rule);
+  padding:4.5rem 0 5.5rem;
+}
+.block>h2{
+  grid-column:1/span 2;
+  font:500 var(--t-body)/1.45 var(--sans);
+  letter-spacing:0;
+}
+.content{grid-column:4/span 9;min-width:0}
+
+/* ── 6. Projects ─────────────────────────────────────────── */
+.project{
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  column-gap:3.5rem;row-gap:2.5rem;
+}
+.project+.project{
+  margin-top:4.5rem;padding-top:4.5rem;border-top:1px solid var(--rule);
+}
+
+h3{
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(2.1rem,4vw,3.1rem);
+  line-height:.95;letter-spacing:-.03em;
+}
+.tagline{
+  margin-top:1rem;
+  font-size:var(--t-body);line-height:1.45;
+  color:var(--slate);
+  max-width:34ch;
+  text-wrap:pretty;
+}
+.p-body{
+  margin-top:1.5rem;
+  font-size:var(--t-body);line-height:1.62;
+  max-width:46ch;
+  text-wrap:pretty;
+}
+.p-body strong{font-weight:500;white-space:nowrap}
+.p-link{
+  margin-top:1.5rem;
+  font:400 var(--t-micro)/1 var(--mono);
+}
+
+/* 6a. Installer-size figure */
+.shrink{display:grid;gap:.5rem;align-content:start}
+.shrink figcaption{
+  font-size:var(--t-meta);color:var(--slate);margin-bottom:.25rem;
+}
+.shrink-row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.shrink-k{font-size:var(--t-meta);color:var(--slate)}
+.shrink-v{font:400 var(--t-micro)/1 var(--mono);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:1px}
+.bar--before{background:var(--slate);opacity:.38}
+.bar--after{background:var(--cobalt);width:.9%;min-width:5px}
+.shrink-note{
+  margin-top:.5rem;font-size:var(--t-meta);line-height:1.5;color:var(--slate);
+  max-width:26ch;
+}
+
+/* 6b. Spec list */
+.specs{margin:2rem 0 0;display:grid;gap:1rem}
+.specs>div{display:grid;grid-template-columns:1fr;gap:.25rem}
+.specs dt{font-size:var(--t-meta);color:var(--slate)}
+.specs dd{font:400 var(--t-micro)/1.5 var(--mono);font-variant-numeric:tabular-nums}
+
+/* 6c. Formats list (Siphon) */
+.formats{display:grid;align-content:start}
+.formats>p:first-child{font-size:var(--t-meta);color:var(--slate);margin-bottom:1rem}
+.formats ul li{
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(1.5rem,2.6vw,2.05rem);
+  line-height:1.1;
+  padding:.5rem 0;
+  border-top:1px solid var(--rule);
+}
+.formats ul li:first-child{border-top:0;padding-top:0}
+.formats .stack{
+  margin-top:2rem;
+  font:400 var(--t-micro)/1.6 var(--mono);
+  color:var(--slate);
+  font-variant-numeric:tabular-nums;
+}
+
+/* 6d. App screenshot */
+.shot{
+  grid-column:1/-1;
+  padding:.75rem;
+  background:color-mix(in srgb,var(--ink) 5%,var(--paper));
+  border:1px solid var(--rule);
+  border-radius:6px;
+}
+.shot img{
+  display:block;width:100%;height:auto;
+  border-radius:0;
+  background:var(--paper);
+}
+
+/* ── 7. Rows (background, toolkit) ───────────────────────── */
+.rows li{
+  display:grid;grid-template-columns:9rem minmax(0,1fr);column-gap:2rem;
+  padding:1.25rem 0;
+  border-top:1px solid var(--rule);
+}
+.rows li:first-child{border-top:0;padding-top:0}
+.when{font-size:var(--t-meta);color:var(--slate);padding-top:.125rem}
+.row-title{
+  font-family:var(--display);font-weight:500;
+  font-size:var(--t-sub);line-height:1.3;
+}
+.row-note{margin-top:.25rem;font-size:var(--t-meta);color:var(--slate)}
+
+/* ── 8. Contact ──────────────────────────────────────────── */
+.contact-email{
+  display:inline-block;
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(1.55rem,4.2vw,2.9rem);
+  line-height:1.1;letter-spacing:-.03em;
+  overflow-wrap:break-word;
+  color:var(--cobalt);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-decoration-color:color-mix(in srgb,var(--cobalt) 45%,transparent);
+  text-underline-offset:.16em;
+  transition:text-decoration-color .15s;
+}
+.contact-email:hover,.contact-email:focus-visible{
+  text-decoration-color:var(--cobalt);
+}
+.contact-links{
+  display:flex;flex-wrap:wrap;gap:.5rem 2rem;
+  margin-top:2rem;
+  font-size:var(--t-meta);
+}
+
+/* ── 9. Footer ───────────────────────────────────────────── */
+.footer{
+  display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap:wrap;
+  border-top:1px solid var(--rule);
+  padding:1.5rem 0 3rem;
+  font-size:var(--t-micro);color:var(--slate);
+}
+
+/* ── 10. Small screens ───────────────────────────────────── */
+@media (max-width:62rem){
+  .block{display:block;padding:3.25rem 0 3.75rem}
+  .block>h2{margin-bottom:2rem}
+  .intro{grid-template-columns:1fr;row-gap:2rem;padding-top:1.5rem}
+  .lead,.side{grid-column:1}
+  .lead{max-width:38ch}
+  .project{grid-template-columns:1fr;column-gap:0}
+  .project+.project{margin-top:3rem;padding-top:3rem}
+  .formats .stack{margin-top:1.4rem}
+  .rows li,.toolkit li{grid-template-columns:1fr;row-gap:.3rem}
+  .when{padding-top:0}
+}
+@media (max-width:30rem){
+  h1{letter-spacing:-.04em}
+  .utility{font-size:var(--t-micro)}
+  .utility nav{gap:1.1rem}
+}
+
+/* ── 11. Print ───────────────────────────────────────────── */
+@media print{
+  :root{--paper:#fff;--ink:#000;--slate:#444;--rule:#bbb;--cobalt:#000}
+  .skip,.utility nav{display:none}
+  body{font-size:10.5pt}
+  .block{padding:1.4rem 0;break-inside:avoid}
+  h1{font-size:42pt}
+  .contact-email{font-size:16pt}
+  a.link[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#555}
+}
 </style>
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<div class="page">
-  <header>
-    <div class="top"><span id="loc">Karachi, Pakistan</span><span id="status">Open to software engineering internships</span></div>
-    <h1><small id="first">Muhammad</small><span id="last">Musaddiq</span></h1>
-  </header>
-  <main id="content">
-    <noscript><p class="lede">This page needs JavaScript to show its content. You can reach me at <a href="mailto:msdqmovan@gmail.com">msdqmovan@gmail.com</a>.</p></noscript>
-  </main>
-  <footer>© <span id="year">2026</span> Muhammad Musaddiq</footer>
-</div>
 
-<script src="content.js"></script>
-<script>
-/* Renderer: turns content.js into the page. Normally you never need to edit this. */
-(function () {
-  const R = window.RESUME;
-  if (!R) return;
-
-  // Small helper that builds elements safely (text is never treated as HTML).
-  const h = (tag, attrs = {}, ...kids) => {
-    const el = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) {
-      if (v == null || v === false) continue;
-      k === "class" ? (el.className = v) : el.setAttribute(k, v);
-    }
-    kids.flat().forEach(c => { if (c != null && c !== false && c !== "") el.append(c.nodeType ? c : document.createTextNode(c)); });
-    return el;
-  };
-  const set = (id, text) => { const el = document.getElementById(id); if (el && text) el.textContent = text; };
-  const has = a => Array.isArray(a) && a.length > 0;
-  const list = a => has(a) ? h("ul", {}, a.map(t => h("li", {}, t))) : null;
-  const meta = a => has(a) ? h("dl", { class: "meta" }, a.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])) : null;
-  const ext = l => h("a", { href: l.url, rel: "noopener" }, l.label);
-
-  let n = 0;
-  const section = (label, ...kids) => {
-    n += 1;
-    const id = "sec" + n;
-    return h("section", { class: "sec", "aria-labelledby": id },
-      h("h2", { class: "lab", id }, h("b", {}, String(n).padStart(2, "0")), label),
-      h("div", {}, ...kids));
-  };
-  const rows = (items, build) => h("dl", { class: "rows" }, items.map(i => { const [dt, dd] = build(i); return h("div", {}, h("dt", {}, dt), h("dd", {}, dd)); }));
-
-  set("first", R.first); set("last", R.last); set("loc", R.location); set("status", R.status);
-  set("year", String(new Date().getFullYear()));
-
-  const out = [];
-  if (R.profile) out.push(section("Profile", h("p", { class: "lede" }, R.profile)));
-
-  if (has(R.experience)) out.push(section("Experience", R.experience.map(j =>
-    h("article", { class: "entry" },
-      h("div", {}, h("h3", {}, j.role), j.org && h("p", { class: "sub" }, j.org), list(j.points)),
-      meta([["When", j.dates], ["Where", j.location]].filter(x => x[1]))))));
-
-  if (has(R.projects)) out.push(section("Projects", R.projects.map(p =>
-    h("article", { class: "entry" },
-      h("div", {}, h("h3", {}, p.name), p.tagline && h("p", { class: "sub" }, p.tagline),
-        p.summary && h("p", {}, p.summary), p.highlight && h("p", { class: "pull" }, p.highlight),
-        list(p.points), p.link && ext(p.link)),
-      meta(p.meta)))));
-
-  if (has(R.skills)) out.push(section("Skills", rows(R.skills, s => [s.label, s.items])));
-
-  if (has(R.education)) out.push(section("Education", rows(R.education, e =>
-    [e.dates, [h("span", { class: "big" }, e.title), e.place, e.note && h("span", { class: "note" }, e.note)]])));
-
-  if (has(R.certifications)) out.push(section("Certifications", rows(R.certifications, c =>
-    [c.dates, [h("span", { class: "big" }, c.title), c.place]])));
-
-  const c = R.contact || {};
-  out.push(section("Contact", h("p", { class: "lede" },
-    c.email && h("a", { href: "mailto:" + c.email }, c.email), h("br"),
-    (c.links || []).flatMap((l, i) => [i ? " · " : "", ext(l)]),
-    c.cv && [" · ", h("a", { href: c.cv, download: "" }, "CV (PDF)")])));
-
-  document.getElementById("content").replaceChildren(...out);
-})();
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Musaddiq",
+  "url": "https://mdcue.github.io/",
+  "email": "mailto:msdqmovan@gmail.com",
+  "jobTitle": "Computer Science Student",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Virtual University of Pakistan" },
+  "sameAs": [
+    "https://github.com/mdcue",
+    "https://www.linkedin.com/in/mdcue/"
+  ],
+  "knowsAbout": ["Rust", "Python", "SQL", "Tauri", "SQLite", "Web scraping"]
+}
 </script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="utility">
+      <span>Karachi, Pakistan</span>
+      <nav aria-label="Elsewhere">
+        <a class="link" href="https://github.com/mdcue">GitHub</a>
+        <a class="link" href="https://www.linkedin.com/in/mdcue/">LinkedIn</a>
+      </nav>
+    </div>
+
+    <h1><span>Muhammad</span> <span>Musaddiq</span></h1>
+
+    <div class="intro">
+      <p class="lead">Third-year computer science student who builds desktop software that keeps your data on your own machine.</p>
+      <div class="side">
+        <p class="status">Open to internships and entry-level roles</p>
+        <p><a class="link" href="mailto:msdqmovan@gmail.com">msdqmovan@gmail.com</a></p>
+        <p><a class="link" href="Muhammad_Musaddiq_CV.pdf" download>Download CV (PDF)</a></p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="block" aria-labelledby="work">
+      <h2 id="work">Selected work</h2>
+      <div class="content">
+
+        <article class="project">
+          <div class="p-main">
+            <h3>Wisply</h3>
+            <p class="tagline">A local-first notification hub that lives in the Windows tray.</p>
+            <p class="p-body">Small background watchers check for game deals, new GitHub projects and your own reminders, then speak up only when something is actually new. Rewriting the app in Rust and Tauri 2 cut the installer from <strong>533 MB to under 4 MB</strong>. Everything is stored in local SQLite and migrated from the earlier build, so there is no account and nothing leaves the machine. One failing source does not stop the others, requests back off when a service signals rate limits, and connections are limited to approved hosts over HTTPS.</p>
+            <p class="p-link"><a class="link" href="https://github.com/mdcue/wisply">github.com/mdcue/wisply</a></p>
+          </div>
+
+          <aside>
+            <figure class="shrink">
+              <figcaption>Installer size</figcaption>
+              <div class="shrink-row">
+                <span class="shrink-k">Python build</span>
+                <span class="shrink-v">533 MB</span>
+              </div>
+              <div class="bar bar--before" aria-hidden="true"></div>
+              <div class="shrink-row">
+                <span class="shrink-k">Rust, Tauri 2</span>
+                <span class="shrink-v">under 4 MB</span>
+              </div>
+              <div class="bar bar--after" aria-hidden="true"></div>
+              <p class="shrink-note">Same app, 99% smaller.</p>
+            </figure>
+
+            <dl class="specs">
+              <div><dt>Built with</dt><dd>Rust, Tauri 2, SQLite, HTML/CSS/JS</dd></div>
+              <div><dt>Tests</dt><dd>250+ automated</dd></div>
+              <div><dt>Status</dt><dd>Alpha 0.1.1, Windows</dd></div>
+            </dl>
+          </aside>
+
+          <figure class="shot">
+            <img src="img/wisply.png" width="974" height="490" loading="lazy" decoding="async"
+                 alt="Wisply's hub window, listing newly trending GitHub repositories with their star counts and languages.">
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="p-main">
+            <h3>Siphon</h3>
+            <p class="tagline">Pulls the data tables out of a web page and writes them to a real file.</p>
+            <p class="p-body">A desktop app and a command-line mode for the same job: find the tables on a page and export them for sports stats, price lists or public datasets. It respects robots.txt, paces its requests and caches responses. Messy cells become real numbers. The parser is hardened against hostile pages and its dependencies are audited. A UI-free core with a Tkinter surface on top, packaged with PyInstaller.</p>
+            <p class="p-link"><a class="link" href="https://github.com/mdcue/siphon">github.com/mdcue/siphon</a></p>
+          </div>
+
+          <aside class="formats">
+            <p>Writes to</p>
+            <ul>
+              <li>CSV</li>
+              <li>Excel</li>
+              <li>JSON</li>
+            </ul>
+            <p class="stack">Python, Tkinter, PyInstaller<br>625 automated tests<br>MIT licensed</p>
+          </aside>
+
+          <figure class="shot">
+            <img src="img/siphon.png" width="1004" height="672" loading="lazy" decoding="async"
+                 alt="Siphon's main window after fetching a table of the largest automakers by revenue, with the CSV, Excel and JSON export options along the bottom.">
+          </figure>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="background">
+      <h2 id="background">Background</h2>
+      <div class="content">
+        <ul class="rows">
+          <li>
+            <span class="when">Sep 2024 – present</span>
+            <div>
+              <p class="row-title">BS Computer Science</p>
+              <p class="row-note">Virtual University of Pakistan, third year (sixth semester)</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Jan 2026</span>
+            <div>
+              <p class="row-title">CCNA: Introduction to Networks</p>
+              <p class="row-note">Cisco Networking Academy</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Mar 2026</span>
+            <div>
+              <p class="row-title">Data Analytics and Business Intelligence</p>
+              <p class="row-note">DigiSkills.pk</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="toolkit">
+      <h2 id="toolkit">Toolkit</h2>
+      <div class="content">
+        <ul class="rows toolkit">
+          <li>
+            <span class="when">Languages</span>
+            <div><p class="row-note">Python, Rust, JavaScript, SQL, HTML/CSS</p></div>
+          </li>
+          <li>
+            <span class="when">Tools</span>
+            <div><p class="row-note">Tauri 2, Tkinter, PyInstaller, Git, SQLite</p></div>
+          </li>
+          <li>
+            <span class="when">Practice</span>
+            <div><p class="row-note">API integration, web scraping, automated testing, application security</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <div class="content">
+        <a class="contact-email" href="mailto:msdqmovan@gmail.com">msdqmovan@gmail.com</a>
+        <div class="contact-links">
+          <a class="link" href="https://github.com/mdcue">github.com/mdcue</a>
+          <a class="link" href="https://www.linkedin.com/in/mdcue/">linkedin.com/in/mdcue</a>
+          <a class="link" href="Muhammad_Musaddiq_CV.pdf" download>CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Muhammad Musaddiq</span>
+    <span>Built by hand. No trackers, no accounts, no cookies.</span>
+  </footer>
+</div>
 </body>
 </html>
