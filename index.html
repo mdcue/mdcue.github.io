@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Musaddiq — desktop software in Rust and Python</title>
-<meta name="description" content="Third-year computer science student in Karachi building local-first desktop software: Wisply (Rust, Tauri 2) and Siphon (Python).">
+<title>Muhammad Musaddiq — local-first software in Rust, Python and TypeScript</title>
+<meta name="description" content="Third-year computer science student in Karachi building local-first software: Wada Lab (348 colour combinations), Wisply (Rust, Tauri 2) and Siphon (Python).">
 <meta name="theme-color" content="#ECEDE7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15171C" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315171C'/%3E%3Ctext x='32' y='42' font-family='Verdana,DejaVu Sans,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ECEDE7'%3Em%3C/text%3E%3C/svg%3E">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Muhammad Musaddiq — desktop software in Rust and Python">
-<meta property="og:description" content="Local-first desktop software. Wisply, a Rust and Tauri 2 notification hub; Siphon, a Python table scraper. Open to internships.">
+<meta property="og:title" content="Muhammad Musaddiq — local-first software in Rust, Python and TypeScript">
+<meta property="og:description" content="Wada Lab, a study of Sanzo Wada's 348 colour combinations; Wisply, a Rust and Tauri 2 notification hub; Siphon, a Python table scraper. Open to internships.">
 <meta property="og:url" content="https://mdcue.github.io/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://mdcue.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Muhammad Musaddiq — desktop software in Rust and Python">
+<meta property="og:image:alt" content="Muhammad Musaddiq — local-first software in Rust, Python and TypeScript">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Muhammad Musaddiq — desktop software in Rust and Python">
-<meta name="twitter:description" content="Local-first desktop software. Wisply, a Rust and Tauri 2 notification hub; Siphon, a Python table scraper. Open to internships.">
+<meta name="twitter:title" content="Muhammad Musaddiq — local-first software in Rust, Python and TypeScript">
+<meta name="twitter:description" content="Wada Lab, a study of Sanzo Wada's 348 colour combinations; Wisply, a Rust and Tauri 2 notification hub; Siphon, a Python table scraper. Open to internships.">
 <meta name="twitter:image" content="https://mdcue.github.io/og.png">
-<meta name="twitter:image:alt" content="Muhammad Musaddiq — desktop software in Rust and Python">
+<meta name="twitter:image:alt" content="Muhammad Musaddiq — local-first software in Rust, Python and TypeScript">
 <meta name="author" content="Muhammad Musaddiq">
 <link rel="canonical" href="https://mdcue.github.io/">
 
@@ -169,16 +169,14 @@ h1 span{display:block}
 
 /* ── 5. Sections ─────────────────────────────────────────── */
 .block{
-  display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;
   border-top:1px solid var(--rule);
   padding:4.5rem 0 5.5rem;
 }
 .block>h2{
-  grid-column:1/span 2;
   font:500 var(--t-body)/1.45 var(--sans);
   letter-spacing:0;
+  margin-bottom:2.25rem;
 }
-.content{grid-column:4/span 9;min-width:0}
 
 /* ── 6. Projects ─────────────────────────────────────────── */
 .project{
@@ -204,7 +202,7 @@ h3{
 .p-body{
   margin-top:1.5rem;
   font-size:var(--t-body);line-height:1.62;
-  max-width:46ch;
+  max-width:60ch;
   text-wrap:pretty;
 }
 .p-body strong{font-weight:500;white-space:nowrap}
@@ -212,6 +210,8 @@ h3{
   margin-top:1.5rem;
   font:400 var(--t-micro)/1 var(--mono);
 }
+.p-link.stacked{display:grid;justify-items:start;gap:1rem}
+.p-link.stacked a{display:inline-flex;align-items:center;min-height:2.75rem}
 
 /* 6a. Installer-size figure */
 .shrink{display:grid;gap:.5rem;align-content:start}
@@ -256,13 +256,14 @@ h3{
 /* 6d. App screenshot */
 .shot{
   grid-column:1/-1;
+  min-width:0;
   padding:.75rem;
   background:color-mix(in srgb,var(--ink) 5%,var(--paper));
   border:1px solid var(--rule);
   border-radius:6px;
 }
 .shot img{
-  display:block;width:100%;height:auto;
+  display:block;width:auto;max-width:100%;height:auto;
   border-radius:0;
   background:var(--paper);
 }
@@ -273,6 +274,7 @@ h3{
   padding:1.25rem 0;
   border-top:1px solid var(--rule);
 }
+.rows li>div{max-width:60ch}
 .rows li:first-child{border-top:0;padding-top:0}
 .when{font-size:var(--t-meta);color:var(--slate);padding-top:.125rem}
 .row-title{
@@ -314,8 +316,7 @@ h3{
 
 /* ── 10. Small screens ───────────────────────────────────── */
 @media (max-width:62rem){
-  .block{display:block;padding:3.25rem 0 3.75rem}
-  .block>h2{margin-bottom:2rem}
+  .block{padding:3.25rem 0 3.75rem}
   .intro{grid-template-columns:1fr;row-gap:2rem;padding-top:1.5rem}
   .lead,.side{grid-column:1}
   .lead{max-width:38ch}
@@ -356,7 +357,7 @@ h3{
     "https://github.com/mdcue",
     "https://www.linkedin.com/in/mdcue/"
   ],
-  "knowsAbout": ["Rust", "Python", "SQL", "Tauri", "SQLite", "Web scraping"]
+  "knowsAbout": ["Rust", "Python", "TypeScript", "SQL", "Tauri", "SQLite", "Web scraping", "Accessibility"]
 }
 </script>
 </head>
@@ -377,7 +378,7 @@ h3{
     <h1><span>Muhammad</span> <span>Musaddiq</span></h1>
 
     <div class="intro">
-      <p class="lead">Third-year computer science student who builds desktop software that keeps your data on your own machine.</p>
+      <p class="lead">Third-year computer science student who builds local-first desktop and web software.</p>
       <div class="side">
         <p class="status">Open to internships and entry-level roles</p>
         <p><a class="link" href="mailto:msdqmovan@gmail.com">msdqmovan@gmail.com</a></p>
@@ -391,6 +392,29 @@ h3{
     <section class="block" aria-labelledby="work">
       <h2 id="work">Selected work</h2>
       <div class="content">
+
+        <article class="project">
+          <div class="p-main">
+            <h3>Wada Lab</h3>
+            <p class="tagline">Browse Sanzo Wada's 348 colour combinations and export them as code.</p>
+            <p class="p-body">Wada's 1933 book <em>A Dictionary of Color Combinations</em> holds 159 inks and 348 combinations of two to four colours. Wada Lab puts a WCAG contrast check on every card, a live Light and Dark specimen with swappable roles, and protanopia, deuteranopia and monochrome simulation. Pick a colour on the wheel to find the closest Wada ink with CIEDE2000, or build your own mix with harmony rules and lockable slots. It exports separate light and dark tokens as CSS variables, a Tailwind v3 config, a Tailwind v4 @theme block or JSON, and shares palettes by link. One static page with no backend or tracking.</p>
+            <p class="p-link stacked"><a class="link" href="https://mdcue.github.io/wada-lab/">mdcue.github.io/wada-lab/</a><a class="link" href="https://github.com/mdcue/wada-lab">github.com/mdcue/wada-lab</a></p>
+          </div>
+
+          <aside>
+            <dl class="specs">
+              <div><dt>Built with</dt><dd>React 19, TypeScript, Vite, Tailwind CSS v4</dd></div>
+              <div><dt>Tests</dt><dd>Vitest unit tests, Chrome/Edge browser tests</dd></div>
+              <div><dt>Assets</dt><dd>Self-hosted fonts, inline SVG, no external requests</dd></div>
+              <div><dt>Licence</dt><dd>MIT</dd></div>
+            </dl>
+          </aside>
+
+          <figure class="shot">
+            <img src="img/wada-lab.png" width="1280" height="640" loading="lazy" decoding="async"
+                 alt="Wada Lab's Combinations view, with the colour wheel picking Calamine Blue as the nearest Wada ink above a grid of two-colour palette cards.">
+          </figure>
+        </article>
 
         <article class="project">
           <div class="p-main">
@@ -491,15 +515,15 @@ h3{
         <ul class="rows toolkit">
           <li>
             <span class="when">Languages</span>
-            <div><p class="row-note">Python, Rust, JavaScript, SQL, HTML/CSS</p></div>
+            <div><p class="row-note">Python, Rust, JavaScript, TypeScript, SQL, HTML/CSS</p></div>
           </li>
           <li>
             <span class="when">Tools</span>
-            <div><p class="row-note">Tauri 2, Tkinter, PyInstaller, Git, SQLite</p></div>
+            <div><p class="row-note">Tauri 2, Tkinter, PyInstaller, React, Vite, Tailwind CSS, Git, SQLite</p></div>
           </li>
           <li>
             <span class="when">Practice</span>
-            <div><p class="row-note">API integration, web scraping, automated testing, application security</p></div>
+            <div><p class="row-note">API integration, web scraping, automated testing, accessibility, application security</p></div>
           </li>
         </ul>
       </div>
