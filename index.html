@@ -1,552 +1,474 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Musaddiq — local-first software in Rust, Python and TypeScript</title>
-<meta name="description" content="Third-year computer science student in Karachi building local-first software: Wada Lab (348 colour combinations), Wisply (Rust, Tauri 2) and Siphon (Python).">
-<meta name="theme-color" content="#ECEDE7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15171C" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315171C'/%3E%3Ctext x='32' y='42' font-family='Verdana,DejaVu Sans,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ECEDE7'%3Em%3C/text%3E%3C/svg%3E">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Musaddiq · Local-first software in Rust, TypeScript and Python</title>
+  <meta name="description" content="Third-year computer science student in Pakistan building local-first desktop and web software: Wada Lab, Wisply and Siphon.">
+  <meta name="author" content="Muhammad Musaddiq">
+  <meta name="theme-color" id="theme-color" content="#F4F6F9">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+      var meta = document.getElementById('theme-color');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1622' : '#F4F6F9');
+    })();
+  </script>
+  <link rel="canonical" href="https://mdcue.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101D2E'/%3E%3Ctext x='32' y='42' font-family='Verdana,DejaVu Sans,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23F4F6F9'%3Em%3C/text%3E%3C/svg%3E">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Muhammad Musaddiq — local-first software in Rust, Python and TypeScript">
-<meta property="og:description" content="Wada Lab, a study of Sanzo Wada's 348 colour combinations; Wisply, a Rust and Tauri 2 notification hub; Siphon, a Python table scraper. Open to internships.">
-<meta property="og:url" content="https://mdcue.github.io/">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://mdcue.github.io/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Muhammad Musaddiq — local-first software in Rust, Python and TypeScript">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Muhammad Musaddiq — local-first software in Rust, Python and TypeScript">
-<meta name="twitter:description" content="Wada Lab, a study of Sanzo Wada's 348 colour combinations; Wisply, a Rust and Tauri 2 notification hub; Siphon, a Python table scraper. Open to internships.">
-<meta name="twitter:image" content="https://mdcue.github.io/og.png">
-<meta name="twitter:image:alt" content="Muhammad Musaddiq — local-first software in Rust, Python and TypeScript">
-<meta name="author" content="Muhammad Musaddiq">
-<link rel="canonical" href="https://mdcue.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muhammad Musaddiq · Local-first software in Rust, TypeScript and Python">
+  <meta property="og:description" content="Wada Lab explores Sanzo Wada's 348 colour combinations. Wisply is a Windows tray hub rebuilt in Rust and Tauri 2, and Siphon pulls HTML tables into CSV, Excel or JSON. Open to SWE internships.">
+  <meta property="og:url" content="https://mdcue.github.io/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://mdcue.github.io/og_banner_blueprint_cobalt_light.jpeg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Muhammad Musaddiq, Karachi, Pakistan. Open to SWE internships and full-time roles. Fast, verifiable web and desktop software built in TypeScript, Rust, and Python.">
+  <meta property="og:image" content="https://mdcue.github.io/og_banner_blueprint_cobalt_dark.jpeg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Muhammad Musaddiq portfolio banner, dark theme. Fast, verifiable web and desktop software built in TypeScript, Rust, and Python.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muhammad Musaddiq · Local-first software in Rust, TypeScript and Python">
+  <meta name="twitter:description" content="Wada Lab explores Sanzo Wada's 348 colour combinations. Wisply is a Windows tray hub rebuilt in Rust and Tauri 2, and Siphon pulls HTML tables into CSV, Excel or JSON. Open to SWE internships.">
+  <meta name="twitter:image" content="https://mdcue.github.io/og_banner_blueprint_cobalt_light.jpeg">
+  <meta name="twitter:image:alt" content="Muhammad Musaddiq, Karachi, Pakistan. Open to SWE internships and full-time roles. Fast, verifiable web and desktop software built in TypeScript, Rust, and Python.">
 
-<link rel="preload" href="fonts/clash-display-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 
-<style>
-/* ── 1. Tokens ───────────────────────────────────────────── */
-:root{
-  --paper:#ECEDE7;
-  --ink:#16181C;
-  --cobalt:#1F35C4;
-  --slate:#5E6459;
-  --rule:#D3D6CC;
-  /* Type scale: four steps below display size. */
-  --t-micro:.75rem;      /* 12px  mono data and fine print */
-  --t-meta:.875rem;      /* 14px  labels, meta, secondary lines */
-  --t-body:1.0625rem;    /* 17px  prose */
-  --t-sub:1.1875rem;     /* 19px  row headings */
-  --display:"Clash Display","Helvetica Neue",Arial,sans-serif;
-  --sans:"General Sans","Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --paper:#15171C;
-    --ink:#ECEDE7;
-    --cobalt:#93A2FF;
-    --slate:#A2A79B;
-    --rule:#2C2F36;
-    color-scheme:dark;
+  <style>
+    :root {
+      --paper: 244 246 249;
+      --paper-alt: 232 236 242;
+      --rail: rgba(232, 236, 242, 0.7);
+      --ink: 16 29 46;
+      --ink-muted: 58 75 97;
+      --accent: 29 78 216;
+      --on-accent: 255 255 255;
+      --tag: 255 255 255;
+      --status: 47 111 109;
+      --rule: 188 199 216;
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --paper: 15 22 34;
+      --paper-alt: 22 32 48;
+      --rail: #162030;
+      --ink: 238 242 248;
+      --ink-muted: 159 176 199;
+      --accent: 96 165 250;
+      --on-accent: 15 22 34;
+      --tag: 22 32 48;
+      --status: 94 200 192;
+      --rule: 38 51 71;
+      color-scheme: dark;
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/instrument-serif-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/instrument-serif-400-italic.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("fonts/plus-jakarta-sans.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      font-style: normal;
+      font-weight: 400 500;
+      font-display: swap;
+      src: url("fonts/jetbrains-mono.woff2") format("woff2");
+    }
+    .icon { display: inline-block; width: 1em; height: 1em; flex: none; fill: currentColor; vertical-align: middle; }
+    .bg-rail { background-color: var(--rail); }
+    .theme-toggle .icon-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: inline-block; }
+    [hidden] { display: none !important; }
+    .skip {
+      position: absolute; left: 1rem; top: 0; z-index: 50;
+      transform: translateY(-120%);
+      background: rgb(var(--accent)); color: rgb(var(--on-accent));
+      padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 500; text-decoration: none;
+    }
+    .skip:focus { transform: none; outline: 2px solid rgb(var(--ink)); outline-offset: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; }
+    @keyframes specimenFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-reveal { animation: specimenFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-delay-1 { animation-delay: 0.08s; }
+    .anim-delay-2 { animation-delay: 0.16s; }
+    .anim-delay-3 { animation-delay: 0.24s; }
+    .specimen-row { position: relative; transition: background-color 0.25s ease; }
+    .specimen-row .row-accent { transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .specimen-row:hover .row-accent { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-reveal { animation: none !important; }
+      .specimen-row .row-accent { transition: none !important; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .group:hover .group-hover\:translate-x-0\.5,
+      .group:hover .group-hover\:-translate-y-0\.5 { transform: none !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhammad Musaddiq",
+    "url": "https://mdcue.github.io/",
+    "email": "mailto:msdqmovan@gmail.com",
+    "jobTitle": "Computer Science Student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Virtual University of Pakistan" },
+    "sameAs": [
+      "https://github.com/mdcue",
+      "https://www.linkedin.com/in/mdcue/"
+    ],
+    "knowsAbout": ["Rust", "Python", "TypeScript", "SQL", "Tauri", "SQLite", "Web scraping", "Accessibility"]
   }
-}
-
-@font-face{
-  font-family:"Clash Display";font-weight:500;font-style:normal;font-display:swap;
-  src:url("fonts/clash-display-500.woff2") format("woff2");
-}
-@font-face{
-  font-family:"Clash Display";font-weight:600;font-style:normal;font-display:swap;
-  src:url("fonts/clash-display-600.woff2") format("woff2");
-}
-@font-face{
-  font-family:"General Sans";font-weight:400;font-style:normal;font-display:swap;
-  src:url("fonts/general-sans-400.woff2") format("woff2");
-}
-@font-face{
-  font-family:"General Sans";font-weight:500;font-style:normal;font-display:swap;
-  src:url("fonts/general-sans-500.woff2") format("woff2");
-}
-
-/* ── 2. Base ─────────────────────────────────────────────── */
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font:400 1.0625rem/1.6 var(--sans);
-  font-feature-settings:"kern" 1,"liga" 1;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,p,ul,dl,dd,figure{margin:0}
-ul{list-style:none;padding:0}
-a{color:inherit}
-::selection{background:var(--cobalt);color:var(--paper)}
-:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
-img{max-width:100%;height:auto}
-
-.wrap{width:min(100% - 2.75rem,72rem);margin-inline:auto}
-@media (min-width:64rem){.wrap{width:min(100% - 5rem,72rem)}}
-
-.skip{
-  position:absolute;left:1rem;top:0;transform:translateY(-120%);
-  background:var(--cobalt);color:var(--paper);
-  padding:.75rem 1rem;font-size:var(--t-meta);text-decoration:none;z-index:10;
-}
-.skip:focus{transform:none;outline:2px solid var(--ink);outline-offset:2px}
-
-/* ── 3. Links ────────────────────────────────────────────── */
-a.link{
-  text-decoration:underline;
-  text-decoration-thickness:1px;
-  text-decoration-color:var(--rule);
-  text-underline-offset:.22em;
-  transition:text-decoration-color .15s, color .15s;
-}
-a.link:hover,a.link:focus-visible{color:var(--cobalt);text-decoration-color:var(--cobalt)}
-
-/* ── 4. Masthead ─────────────────────────────────────────── */
-.masthead{padding:2.25rem 0 0}
-.utility{
-  display:flex;justify-content:space-between;align-items:baseline;gap:.75rem 2rem;
-  flex-wrap:wrap;
-  font-size:var(--t-meta);color:var(--slate);
-}
-.utility nav{display:flex;gap:1.5rem}
-
-h1{
-  font-family:var(--display);
-  font-weight:600;
-  font-size:clamp(3rem,13.6vw,9.5rem);
-  line-height:.84;
-  letter-spacing:-.045em;
-  margin:3.25rem 0 0;
-}
-h1 span{display:block}
-
-.intro{
-  position:relative;
-  display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;
-  margin-top:3.5rem;padding-top:1.75rem;
-}
-.intro::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--rule);
-  transform-origin:left;
-  animation:draw .85s cubic-bezier(.22,.75,.15,1) both;
-}
-@keyframes draw{from{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){.intro::before{animation:none}}
-
-.lead{
-  grid-column:1/span 6;
-  font-size:clamp(1.15rem,1.75vw,1.4375rem);
-  line-height:1.42;
-  max-width:32ch;
-  text-wrap:pretty;
-}
-.side{
-  grid-column:9/span 4;
-  display:grid;gap:.5rem;
-  align-content:start;
-  font-size:var(--t-meta);color:var(--slate);
-}
-.status{display:flex;gap:.5rem;align-items:baseline;color:var(--ink)}
-.status::before{
-  content:"";flex:none;width:5px;height:5px;background:var(--cobalt);
-  transform:translateY(-.1em);
-}
-.side a{color:var(--ink)}
-
-/* ── 5. Sections ─────────────────────────────────────────── */
-.block{
-  border-top:1px solid var(--rule);
-  padding:4.5rem 0 5.5rem;
-}
-.block>h2{
-  font:500 var(--t-body)/1.45 var(--sans);
-  letter-spacing:0;
-  margin-bottom:2.25rem;
-}
-
-/* ── 6. Projects ─────────────────────────────────────────── */
-.project{
-  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
-  column-gap:3.5rem;row-gap:2.5rem;
-}
-.project+.project{
-  margin-top:4.5rem;padding-top:4.5rem;border-top:1px solid var(--rule);
-}
-
-h3{
-  font-family:var(--display);font-weight:500;
-  font-size:clamp(2.1rem,4vw,3.1rem);
-  line-height:.95;letter-spacing:-.03em;
-}
-.tagline{
-  margin-top:1rem;
-  font-size:var(--t-body);line-height:1.45;
-  color:var(--slate);
-  max-width:34ch;
-  text-wrap:pretty;
-}
-.p-body{
-  margin-top:1.5rem;
-  font-size:var(--t-body);line-height:1.62;
-  max-width:60ch;
-  text-wrap:pretty;
-}
-.p-body strong{font-weight:500;white-space:nowrap}
-.p-link{
-  margin-top:1.5rem;
-  font:400 var(--t-micro)/1 var(--mono);
-}
-.p-link.stacked{display:grid;justify-items:start;gap:1rem}
-.p-link.stacked a{display:inline-flex;align-items:center;min-height:2.75rem}
-
-/* 6a. Installer-size figure */
-.shrink{display:grid;gap:.5rem;align-content:start}
-.shrink figcaption{
-  font-size:var(--t-meta);color:var(--slate);margin-bottom:.25rem;
-}
-.shrink-row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-.shrink-k{font-size:var(--t-meta);color:var(--slate)}
-.shrink-v{font:400 var(--t-micro)/1 var(--mono);font-variant-numeric:tabular-nums}
-.bar{height:8px;border-radius:1px}
-.bar--before{background:var(--slate);opacity:.38}
-.bar--after{background:var(--cobalt);width:.9%;min-width:5px}
-.shrink-note{
-  margin-top:.5rem;font-size:var(--t-meta);line-height:1.5;color:var(--slate);
-  max-width:26ch;
-}
-
-/* 6b. Spec list */
-.specs{margin:2rem 0 0;display:grid;gap:1rem}
-.specs>div{display:grid;grid-template-columns:1fr;gap:.25rem}
-.specs dt{font-size:var(--t-meta);color:var(--slate)}
-.specs dd{font:400 var(--t-micro)/1.5 var(--mono);font-variant-numeric:tabular-nums}
-
-/* 6c. Formats list (Siphon) */
-.formats{display:grid;align-content:start}
-.formats>p:first-child{font-size:var(--t-meta);color:var(--slate);margin-bottom:1rem}
-.formats ul li{
-  font-family:var(--display);font-weight:500;
-  font-size:clamp(1.5rem,2.6vw,2.05rem);
-  line-height:1.1;
-  padding:.5rem 0;
-  border-top:1px solid var(--rule);
-}
-.formats ul li:first-child{border-top:0;padding-top:0}
-.formats .stack{
-  margin-top:2rem;
-  font:400 var(--t-micro)/1.6 var(--mono);
-  color:var(--slate);
-  font-variant-numeric:tabular-nums;
-}
-
-/* 6d. App screenshot */
-.shot{
-  grid-column:1/-1;
-  min-width:0;
-  padding:.75rem;
-  background:color-mix(in srgb,var(--ink) 5%,var(--paper));
-  border:1px solid var(--rule);
-  border-radius:6px;
-}
-.shot img{
-  display:block;width:auto;max-width:100%;height:auto;
-  border-radius:0;
-  background:var(--paper);
-}
-
-/* ── 7. Rows (background, toolkit) ───────────────────────── */
-.rows li{
-  display:grid;grid-template-columns:9rem minmax(0,1fr);column-gap:2rem;
-  padding:1.25rem 0;
-  border-top:1px solid var(--rule);
-}
-.rows li>div{max-width:60ch}
-.rows li:first-child{border-top:0;padding-top:0}
-.when{font-size:var(--t-meta);color:var(--slate);padding-top:.125rem}
-.row-title{
-  font-family:var(--display);font-weight:500;
-  font-size:var(--t-sub);line-height:1.3;
-}
-.row-note{margin-top:.25rem;font-size:var(--t-meta);color:var(--slate)}
-
-/* ── 8. Contact ──────────────────────────────────────────── */
-.contact-email{
-  display:inline-block;
-  font-family:var(--display);font-weight:500;
-  font-size:clamp(1.55rem,4.2vw,2.9rem);
-  line-height:1.1;letter-spacing:-.03em;
-  overflow-wrap:break-word;
-  color:var(--cobalt);
-  text-decoration:underline;
-  text-decoration-thickness:1px;
-  text-decoration-color:color-mix(in srgb,var(--cobalt) 45%,transparent);
-  text-underline-offset:.16em;
-  transition:text-decoration-color .15s;
-}
-.contact-email:hover,.contact-email:focus-visible{
-  text-decoration-color:var(--cobalt);
-}
-.contact-links{
-  display:flex;flex-wrap:wrap;gap:.5rem 2rem;
-  margin-top:2rem;
-  font-size:var(--t-meta);
-}
-
-/* ── 9. Footer ───────────────────────────────────────────── */
-.footer{
-  display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap:wrap;
-  border-top:1px solid var(--rule);
-  padding:1.5rem 0 3rem;
-  font-size:var(--t-micro);color:var(--slate);
-}
-
-/* ── 10. Small screens ───────────────────────────────────── */
-@media (max-width:62rem){
-  .block{padding:3.25rem 0 3.75rem}
-  .intro{grid-template-columns:1fr;row-gap:2rem;padding-top:1.5rem}
-  .lead,.side{grid-column:1}
-  .lead{max-width:38ch}
-  .project{grid-template-columns:1fr;column-gap:0}
-  .project+.project{margin-top:3rem;padding-top:3rem}
-  .formats .stack{margin-top:1.4rem}
-  .rows li,.toolkit li{grid-template-columns:1fr;row-gap:.3rem}
-  .when{padding-top:0}
-}
-@media (max-width:30rem){
-  h1{letter-spacing:-.04em}
-  .utility{font-size:var(--t-micro)}
-  .utility nav{gap:1.1rem}
-}
-
-/* ── 11. Print ───────────────────────────────────────────── */
-@media print{
-  :root{--paper:#fff;--ink:#000;--slate:#444;--rule:#bbb;--cobalt:#000}
-  .skip,.utility nav{display:none}
-  body{font-size:10.5pt}
-  .block{padding:1.4rem 0;break-inside:avoid}
-  h1{font-size:42pt}
-  .contact-email{font-size:16pt}
-  a.link[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#555}
-}
-</style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Muhammad Musaddiq",
-  "url": "https://mdcue.github.io/",
-  "email": "mailto:msdqmovan@gmail.com",
-  "jobTitle": "Computer Science Student",
-  "affiliation": { "@type": "CollegeOrUniversity", "name": "Virtual University of Pakistan" },
-  "sameAs": [
-    "https://github.com/mdcue",
-    "https://www.linkedin.com/in/mdcue/"
-  ],
-  "knowsAbout": ["Rust", "Python", "TypeScript", "SQL", "Tauri", "SQLite", "Web scraping", "Accessibility"]
-}
-</script>
+  </script>
 </head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-accent selection:text-on-accent">
+  <a class="skip" href="#main">Skip to content</a>
 
-<body>
-<a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 -960 960 960"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"/></symbol>
+    <symbol id="i-code" viewBox="0 -960 960 960"><path d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z"/></symbol>
+    <symbol id="i-north-east" viewBox="0 -960 960 960"><path d="m216-160-56-56 464-464H360v-80h400v400h-80v-264L216-160Z"/></symbol>
+    <symbol id="i-arrow-outward" viewBox="0 -960 960 960"><path d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"/></symbol>
+    <symbol id="i-download" viewBox="0 -960 960 960"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></symbol>
+    <symbol id="i-dark-mode" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></symbol>
+    <symbol id="i-light-mode" viewBox="0 -960 960 960"><path d="M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Zm326-268Z"/></symbol>
+  </svg>
 
-<div class="wrap">
-  <header class="masthead">
-    <div class="utility">
-      <span>Karachi, Pakistan</span>
-      <nav aria-label="Elsewhere">
-        <a class="link" href="https://github.com/mdcue">GitHub</a>
-        <a class="link" href="https://www.linkedin.com/in/mdcue/">LinkedIn</a>
-      </nav>
-    </div>
-
-    <h1><span>Muhammad</span> <span>Musaddiq</span></h1>
-
-    <div class="intro">
-      <p class="lead">Third-year computer science student who builds local-first desktop and web software.</p>
-      <div class="side">
-        <p class="status">Open to internships and entry-level roles</p>
-        <p><a class="link" href="mailto:msdqmovan@gmail.com">msdqmovan@gmail.com</a></p>
-        <p><a class="link" href="Muhammad_Musaddiq_CV.pdf" download>Download CV (PDF)</a></p>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <section class="block" aria-labelledby="work">
-      <h2 id="work">Selected work</h2>
-      <div class="content">
-
-        <article class="project">
-          <div class="p-main">
-            <h3>Wada Lab</h3>
-            <p class="tagline">Browse Sanzo Wada's 348 colour combinations and export them as code.</p>
-            <p class="p-body">Wada's 1933 book <em>A Dictionary of Color Combinations</em> holds 159 inks and 348 combinations of two to four colours. Wada Lab puts a WCAG contrast check on every card, a live Light and Dark specimen with swappable roles, and protanopia, deuteranopia and monochrome simulation. Pick a colour on the wheel to find the closest Wada ink with CIEDE2000, or build your own mix with harmony rules and lockable slots. It exports separate light and dark tokens as CSS variables, a Tailwind v3 config, a Tailwind v4 @theme block or JSON, and shares palettes by link. One static page with no backend or tracking.</p>
-            <p class="p-link stacked"><a class="link" href="https://mdcue.github.io/wada-lab/">mdcue.github.io/wada-lab/</a><a class="link" href="https://github.com/mdcue/wada-lab">github.com/mdcue/wada-lab</a></p>
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Pinned Rail -->
+    <aside class="lg:col-span-4 xl:col-span-3 border-b lg:border-b-0 lg:border-r border-rule p-8 lg:p-10 bg-rail">
+      <div class="lg:sticky lg:top-10 flex flex-col justify-between gap-10 anim-reveal">
+        <div class="flex flex-col gap-8">
+          <div class="flex items-center justify-between gap-3 border-b border-rule pb-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-ink-muted">Portfolio / Index</span>
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-xs text-accent tabular-nums">v2027.01</span>
+              <button type="button" id="theme-toggle" class="theme-toggle inline-flex h-6 w-6 items-center justify-center border border-rule text-ink-muted hover:text-accent hover:border-accent transition-colors" aria-label="Switch to dark mode" title="Switch to dark mode">
+                <svg class="icon text-sm icon-moon" aria-hidden="true" focusable="false"><use href="#i-dark-mode"></use></svg>
+                <svg class="icon text-sm icon-sun" aria-hidden="true" focusable="false"><use href="#i-light-mode"></use></svg>
+              </button>
+            </div>
           </div>
 
-          <aside>
-            <dl class="specs">
-              <div><dt>Built with</dt><dd>React 19, TypeScript, Vite, Tailwind CSS v4</dd></div>
-              <div><dt>Tests</dt><dd>Vitest unit tests, Chrome/Edge browser tests</dd></div>
-              <div><dt>Assets</dt><dd>Self-hosted fonts, inline SVG, no external requests</dd></div>
-              <div><dt>Licence</dt><dd>MIT</dd></div>
-            </dl>
-          </aside>
-
-          <figure class="shot">
-            <img src="img/wada-lab.png" width="1280" height="640" loading="lazy" decoding="async"
-                 alt="Wada Lab's Combinations view, with the colour wheel picking Calamine Blue as the nearest Wada ink above a grid of two-colour palette cards.">
-          </figure>
-        </article>
-
-        <article class="project">
-          <div class="p-main">
-            <h3>Wisply</h3>
-            <p class="tagline">A local-first notification hub that lives in the Windows tray.</p>
-            <p class="p-body">Small background watchers check for game deals, new GitHub projects and your own reminders, then speak up only when something is actually new. Rewriting the app in Rust and Tauri 2 cut the installer from <strong>533 MB to under 4 MB</strong>. Everything is stored in local SQLite and migrated from the earlier build, so there is no account and nothing leaves the machine. One failing source does not stop the others, requests back off when a service signals rate limits, and connections are limited to approved hosts over HTTPS.</p>
-            <p class="p-link"><a class="link" href="https://github.com/mdcue/wisply">github.com/mdcue/wisply</a></p>
+          <div class="flex flex-col gap-3">
+            <h1 class="font-display text-4xl xl:text-5xl leading-none tracking-tight text-ink">
+              Muhammad<br>Musaddiq
+            </h1>
+            <p class="font-mono text-xs text-ink-muted">@mdcue · Pakistan</p>
           </div>
 
-          <aside>
-            <figure class="shrink">
-              <figcaption>Installer size</figcaption>
-              <div class="shrink-row">
-                <span class="shrink-k">Python build</span>
-                <span class="shrink-v">533 MB</span>
-              </div>
-              <div class="bar bar--before" aria-hidden="true"></div>
-              <div class="shrink-row">
-                <span class="shrink-k">Rust, Tauri 2</span>
-                <span class="shrink-v">under 4 MB</span>
-              </div>
-              <div class="bar bar--after" aria-hidden="true"></div>
-              <p class="shrink-note">Same app, 99% smaller.</p>
-            </figure>
-
-            <dl class="specs">
-              <div><dt>Built with</dt><dd>Rust, Tauri 2, SQLite, HTML/CSS/JS</dd></div>
-              <div><dt>Tests</dt><dd>250+ automated</dd></div>
-              <div><dt>Status</dt><dd>Alpha 0.1.1, Windows</dd></div>
-            </dl>
-          </aside>
-
-          <figure class="shot">
-            <img src="img/wisply.png" width="974" height="490" loading="lazy" decoding="async"
-                 alt="Wisply's hub window, listing newly trending GitHub repositories with their star counts and languages.">
-          </figure>
-        </article>
-
-        <article class="project">
-          <div class="p-main">
-            <h3>Siphon</h3>
-            <p class="tagline">Pulls the data tables out of a web page and writes them to a real file.</p>
-            <p class="p-body">A desktop app and a command-line mode for the same job: find the tables on a page and export them for sports stats, price lists or public datasets. It respects robots.txt, paces its requests and caches responses. Messy cells become real numbers. The parser is hardened against hostile pages and its dependencies are audited. A UI-free core with a Tkinter surface on top, packaged with PyInstaller.</p>
-            <p class="p-link"><a class="link" href="https://github.com/mdcue/siphon">github.com/mdcue/siphon</a></p>
+          <div class="flex flex-col gap-2 border-t border-rule pt-5">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-status shrink-0"></span>
+              <span class="font-mono text-xs font-medium text-ink">Open to SWE internships &amp; full-time roles</span>
+            </div>
+            <p class="text-sm text-ink-muted text-pretty leading-relaxed">
+              Third-year CS student building local-first desktop and web software in Rust, TypeScript, and Python.
+            </p>
           </div>
 
-          <aside class="formats">
-            <p>Writes to</p>
-            <ul>
-              <li>CSV</li>
-              <li>Excel</li>
-              <li>JSON</li>
-            </ul>
-            <p class="stack">Python, Tkinter, PyInstaller<br>625 automated tests<br>MIT licensed</p>
-          </aside>
+          <nav class="flex flex-col gap-2 border-t border-rule pt-5" aria-label="Primary sections">
+            <a href="#work" class="flex items-center justify-between py-1.5 text-sm font-medium text-ink hover:text-accent transition-colors">
+              <span>Selected Specimens</span>
+              <span class="font-mono text-xs text-ink-muted tabular-nums" aria-hidden="true">03</span>
+            </a>
+            <a href="#stack" class="flex items-center justify-between py-1.5 text-sm font-medium text-ink hover:text-accent transition-colors">
+              <span>Technical Ledger</span>
+              <span class="font-mono text-xs text-ink-muted tabular-nums" aria-hidden="true">18</span>
+            </a>
+            <a href="#credentials" class="flex items-center justify-between py-1.5 text-sm font-medium text-ink hover:text-accent transition-colors">
+              <span>Education &amp; Certs</span>
+              <span class="font-mono text-xs text-ink-muted tabular-nums" aria-hidden="true">03</span>
+            </a>
+          </nav>
+        </div>
 
-          <figure class="shot">
-            <img src="img/siphon.png" width="1004" height="672" loading="lazy" decoding="async"
-                 alt="Siphon's main window after fetching a table of the largest automakers by revenue, with the CSV, Excel and JSON export options along the bottom.">
-          </figure>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="background">
-      <h2 id="background">Background</h2>
-      <div class="content">
-        <ul class="rows">
-          <li>
-            <span class="when">Sep 2024 – present</span>
-            <div>
-              <p class="row-title">BS Computer Science</p>
-              <p class="row-note">Virtual University of Pakistan, third year (sixth semester)</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Jan 2026</span>
-            <div>
-              <p class="row-title">CCNA: Introduction to Networks</p>
-              <p class="row-note">Cisco Networking Academy</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Mar 2026</span>
-            <div>
-              <p class="row-title">Data Analytics and Business Intelligence</p>
-              <p class="row-note">DigiSkills.pk</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="toolkit">
-      <h2 id="toolkit">Toolkit</h2>
-      <div class="content">
-        <ul class="rows toolkit">
-          <li>
-            <span class="when">Languages</span>
-            <div><p class="row-note">Python, Rust, JavaScript, TypeScript, SQL, HTML/CSS</p></div>
-          </li>
-          <li>
-            <span class="when">Tools</span>
-            <div><p class="row-note">Tauri 2, Tkinter, PyInstaller, React, Vite, Tailwind CSS, Git, SQLite</p></div>
-          </li>
-          <li>
-            <span class="when">Practice</span>
-            <div><p class="row-note">API integration, web scraping, automated testing, accessibility, application security</p></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="contact">
-      <h2 id="contact">Contact</h2>
-      <div class="content">
-        <a class="contact-email" href="mailto:msdqmovan@gmail.com">msdqmovan@gmail.com</a>
-        <div class="contact-links">
-          <a class="link" href="https://github.com/mdcue">github.com/mdcue</a>
-          <a class="link" href="https://www.linkedin.com/in/mdcue/">linkedin.com/in/mdcue</a>
-          <a class="link" href="Muhammad_Musaddiq_CV.pdf" download>CV (PDF)</a>
+        <div class="flex flex-col gap-3 border-t border-rule pt-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-ink-muted">Direct Links</span>
+          <div class="flex flex-col gap-2.5 text-sm">
+            <a href="mailto:msdqmovan@gmail.com" class="group inline-flex items-center gap-2 font-medium text-ink hover:text-accent transition-colors">
+              <svg class="icon text-base text-accent" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
+              <span class="underline decoration-rule underline-offset-4 group-hover:decoration-accent transition-colors">msdqmovan@gmail.com</span>
+            </a>
+            <a href="https://github.com/mdcue" class="group inline-flex items-center gap-2 font-medium text-ink hover:text-accent transition-colors">
+              <svg class="icon text-base text-accent" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>
+              <span class="underline decoration-rule underline-offset-4 group-hover:decoration-accent transition-colors">github.com/mdcue</span>
+            </a>
+            <a href="https://www.linkedin.com/in/mdcue/" class="group inline-flex items-center gap-2 font-medium text-ink hover:text-accent transition-colors">
+              <svg class="icon text-base text-accent" aria-hidden="true" focusable="false"><use href="#i-north-east"></use></svg>
+              <span class="underline decoration-rule underline-offset-4 group-hover:decoration-accent transition-colors">linkedin.com/in/mdcue</span>
+            </a>
+            <a href="Muhammad_Musaddiq_CV.pdf" download class="group inline-flex items-center gap-2 font-medium text-ink hover:text-accent transition-colors">
+              <svg class="icon text-base text-accent" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+              <span class="underline decoration-rule underline-offset-4 group-hover:decoration-accent transition-colors">Download CV (PDF)</span>
+            </a>
+          </div>
         </div>
       </div>
-    </section>
+    </aside>
 
-  </main>
+    <!-- Main Asymmetric Editorial Canvas -->
+    <main id="main" class="lg:col-span-8 xl:col-span-9 p-8 lg:p-14 flex flex-col gap-16">
+      <!-- Top Flush-Left Thesis -->
+      <header class="max-w-3xl flex flex-col gap-5 border-b border-rule pb-12 anim-reveal anim-delay-1">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent">Software Engineering &amp; Systems</p>
+        <h2 class="font-display text-4xl sm:text-5xl xl:text-6xl leading-tight text-ink text-balance">
+          Software built to stay fast and <span class="italic text-accent">lightweight</span>.
+        </h2>
+        <p class="text-base sm:text-lg text-ink-muted max-w-2xl text-pretty leading-relaxed">
+          A Windows tray hub rewritten in Rust and Tauri shrank from 533 MB to 3–4 MB. Siphon pulls HTML tables into CSV, Excel, or JSON and is covered by 625 tests. Wada Lab explores Sanzo Wada's 348 colour combinations.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="https://github.com/mdcue" class="group inline-flex items-center gap-2 bg-ink text-paper px-5 py-2.5 text-sm font-medium hover:bg-accent hover:text-on-accent transition-colors">
+            <span>Inspect GitHub</span>
+            <svg class="icon text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"></use></svg>
+          </a>
+          <a href="mailto:msdqmovan@gmail.com" class="inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-sm font-medium text-ink hover:bg-paper-alt transition-colors">
+            <span>Get in touch</span>
+          </a>
+        </div>
+      </header>
 
-  <footer class="footer">
-    <span>© 2026 Muhammad Musaddiq</span>
-    <span>Built by hand. No trackers, no accounts, no cookies.</span>
-  </footer>
-</div>
+      <!-- Numbered Specimens -->
+      <section id="work" class="flex flex-col gap-8 anim-reveal anim-delay-2">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-3">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-ink-muted">Selected Specimens</h3>
+          <div class="flex items-center gap-1.5 font-mono text-xs" role="group" aria-label="Filter specimens">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-2.5 py-1 bg-accent text-on-accent font-medium transition-colors">All</button>
+            <button type="button" data-filter="web" aria-pressed="false" class="filter-btn px-2.5 py-1 text-ink-muted hover:text-ink border border-transparent hover:border-rule transition-colors">Web</button>
+            <button type="button" data-filter="systems" aria-pressed="false" class="filter-btn px-2.5 py-1 text-ink-muted hover:text-ink border border-transparent hover:border-rule transition-colors">Systems</button>
+            <button type="button" data-filter="data" aria-pressed="false" class="filter-btn px-2.5 py-1 text-ink-muted hover:text-ink border border-transparent hover:border-rule transition-colors">Data</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col divide-y divide-rule">
+          <!-- Specimen 01 -->
+          <article data-cat="web" class="specimen-row py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-3 flex flex-col gap-2">
+              <span class="font-mono text-xs text-accent tabular-nums">SPECIMEN 01</span>
+              <h4 class="font-display text-3xl text-ink">Wada Lab</h4>
+              <span class="font-mono text-xs text-ink-muted">React · TS · Vite · Tailwind</span>
+            </div>
+            <div class="md:col-span-6 flex flex-col gap-3">
+              <p class="text-sm sm:text-base text-ink leading-relaxed text-pretty">
+                Browser explorer for the 348 colour combinations in Sanzo Wada's 1933 book. Every palette has a WCAG contrast check and colour-vision previews, and exports to CSS, Tailwind, or JSON. Keyboard navigation works throughout.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink">100+ unit tests</span>
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink">60+ browser tests</span>
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink">CI-gated Pages deploy</span>
+              </div>
+            </div>
+            <div class="md:col-span-3 flex flex-col items-start md:items-end gap-2">
+              <a href="https://mdcue.github.io/wada-lab/" aria-label="Open Wada Lab live site" class="group inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-accent border-b border-accent/40 hover:border-accent pb-0.5 transition-colors">
+                <span>Live Site</span>
+                <svg class="icon text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"></use></svg>
+              </a>
+              <a href="https://github.com/mdcue/wada-lab" aria-label="View Wada Lab repository on GitHub" class="group inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-accent border-b border-accent/40 hover:border-accent pb-0.5 transition-colors">
+                <span>View Repo</span>
+                <svg class="icon text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"></use></svg>
+              </a>
+            </div>
+            <span class="row-accent absolute bottom-0 left-0 right-0 h-0.5 bg-accent" aria-hidden="true"></span>
+          </article>
+
+          <!-- Specimen 02 -->
+          <article data-cat="systems" class="specimen-row py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-3 flex flex-col gap-2">
+              <span class="font-mono text-xs text-accent tabular-nums">SPECIMEN 02</span>
+              <h4 class="font-display text-3xl text-ink">Wisply</h4>
+              <span class="font-mono text-xs text-ink-muted">Rust · Tauri 2 · SQLite</span>
+            </div>
+            <div class="md:col-span-6 flex flex-col gap-3">
+              <p class="text-sm sm:text-base text-ink leading-relaxed text-pretty">
+                A Windows tray hub whose background modules watch for game deals, new GitHub projects, and your own reminders. Rewriting the Python build in Rust and Tauri 2 cut the installer from 533 MB to 3–4 MB. Everything lives in local SQLite and there is no account. Requests go only to approved HTTPS hosts.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink tabular-nums">533 MB → 3–4 MB</span>
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink">250+ tests</span>
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink">HTTPS allowlist</span>
+              </div>
+            </div>
+            <div class="md:col-span-3 flex md:justify-end items-start">
+              <a href="https://github.com/mdcue/wisply" aria-label="View Wisply repository on GitHub" class="group inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-accent border-b border-accent/40 hover:border-accent pb-0.5 transition-colors">
+                <span>View Repo</span>
+                <svg class="icon text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"></use></svg>
+              </a>
+            </div>
+            <span class="row-accent absolute bottom-0 left-0 right-0 h-0.5 bg-accent" aria-hidden="true"></span>
+          </article>
+
+          <!-- Specimen 03 -->
+          <article data-cat="data" class="specimen-row py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-3 flex flex-col gap-2">
+              <span class="font-mono text-xs text-accent tabular-nums">SPECIMEN 03</span>
+              <h4 class="font-display text-3xl text-ink">Siphon</h4>
+              <span class="font-mono text-xs text-ink-muted">Python · Tkinter · CLI</span>
+            </div>
+            <div class="md:col-span-6 flex flex-col gap-3">
+              <p class="text-sm sm:text-base text-ink leading-relaxed text-pretty">
+                A Windows desktop app and CLI that extract HTML tables into CSV, Excel, or JSON. It respects robots.txt, pauses between requests, and caches responses. Messy cells become real numbers, and the parser is hardened against hostile pages. The Tkinter window sits on top of a UI-free core.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink tabular-nums">625 tests</span>
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink">MIT Licensed</span>
+                <span class="font-mono text-xs font-medium px-2.5 py-1 bg-tag border border-rule text-ink">Hardened parser</span>
+              </div>
+            </div>
+            <div class="md:col-span-3 flex md:justify-end items-start">
+              <a href="https://github.com/mdcue/siphon" aria-label="View Siphon repository on GitHub" class="group inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-accent border-b border-accent/40 hover:border-accent pb-0.5 transition-colors">
+                <span>View Repo</span>
+                <svg class="icon text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow-outward"></use></svg>
+              </a>
+            </div>
+            <span class="row-accent absolute bottom-0 left-0 right-0 h-0.5 bg-accent" aria-hidden="true"></span>
+          </article>
+        </div>
+        <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Bottom Ledger: Stack & Credentials -->
+      <section id="stack" class="grid grid-cols-1 md:grid-cols-12 gap-10 border-t border-rule pt-12 anim-reveal anim-delay-3">
+        <div class="md:col-span-6 flex flex-col gap-4">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-ink-muted">Technical Ledger</h3>
+          <dl class="divide-y divide-rule text-sm">
+            <div class="py-3 grid grid-cols-3 gap-4">
+              <dt class="font-mono text-xs text-ink-muted uppercase">Languages</dt>
+              <dd class="col-span-2 text-ink">Python, TypeScript, JavaScript, Rust, SQL, HTML/CSS</dd>
+            </div>
+            <div class="py-3 grid grid-cols-3 gap-4">
+              <dt class="font-mono text-xs text-ink-muted uppercase">Frameworks &amp; tools</dt>
+              <dd class="col-span-2 text-ink">React, Vite, Tailwind CSS, Tauri 2, Tkinter, SQLite, PyInstaller, Git</dd>
+            </div>
+            <div class="py-3 grid grid-cols-3 gap-4">
+              <dt class="font-mono text-xs text-ink-muted uppercase">Practices</dt>
+              <dd class="col-span-2 text-ink">Automated testing, web accessibility, app security, CI/CD</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div id="credentials" class="md:col-span-6 flex flex-col gap-4">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-ink-muted">Education &amp; Certifications</h3>
+          <div class="divide-y divide-rule text-sm">
+            <div class="py-3 flex justify-between gap-4">
+              <div>
+                <p class="font-medium text-ink">BS Computer Science (6th Semester)</p>
+                <p class="text-xs text-ink-muted">Virtual University of Pakistan</p>
+              </div>
+              <span class="font-mono text-xs text-ink-muted tabular-nums shrink-0">2024 to now</span>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <div>
+                <p class="font-medium text-ink">CCNA: Introduction to Networks</p>
+                <p class="text-xs text-ink-muted">Cisco Networking Academy</p>
+              </div>
+              <span class="font-mono text-xs text-ink-muted tabular-nums shrink-0">Jan 2026</span>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <div>
+                <p class="font-medium text-ink">Data Analytics &amp; Business Intelligence</p>
+                <p class="text-xs text-ink-muted">DigiSkills.pk</p>
+              </div>
+              <span class="font-mono text-xs text-ink-muted tabular-nums shrink-0">Mar 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const meta = document.getElementById('theme-color');
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function stored() {
+        try { return localStorage.getItem('theme'); } catch (e) { return null; }
+      }
+      function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1622' : '#F4F6F9');
+        const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+      }
+      apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+      toggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        apply(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+      if (media && media.addEventListener) {
+        media.addEventListener('change', (e) => {
+          const saved = stored();
+          if (saved !== 'dark' && saved !== 'light') apply(e.matches ? 'dark' : 'light');
+        });
+      }
+    })();
+
+    (function () {
+      const btns = document.querySelectorAll('.filter-btn');
+      const rows = document.querySelectorAll('.specimen-row');
+      const status = document.getElementById('filter-status');
+      const activeClass = 'filter-btn px-2.5 py-1 bg-accent text-on-accent font-medium transition-colors';
+      const idleClass = 'filter-btn px-2.5 py-1 text-ink-muted hover:text-ink border border-transparent hover:border-rule transition-colors';
+      const labels = { all: 'All', web: 'Web', systems: 'Systems', data: 'Data' };
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.className = active ? activeClass : idleClass;
+            b.setAttribute('aria-pressed', String(active));
+          });
+          let shown = 0;
+          rows.forEach((row) => {
+            const visible = filter === 'all' || row.getAttribute('data-cat') === filter;
+            row.hidden = !visible;
+            if (visible) shown++;
+          });
+          status.textContent = 'Showing ' + shown + (shown === 1 ? ' specimen: ' : ' specimens: ') + labels[filter] + '.';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
